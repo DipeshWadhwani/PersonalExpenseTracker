@@ -1,11 +1,11 @@
 from expense import Expense
 
-class ExpenseManager:
-    def __init__(self):
+class ExpenseManager:                    # this is the blueprint it defines what data and actions something can have
+    def __init__(self):                  # Data(attributes)   | self refers to the current object of the class "." is the attribute to access operator | we can access attriubte using self even when the method is not active | We can access an object's attributes using self from any instance method of that class, even if the method that originally created or assigned those attributes is no longer executing.
         self.expenses = [] # stores all expense objects
         self.next_id = 1   # keeps track of the next available id
 
-    
+    # actions(methods) - add_expense etc are all methods or actions 
     # 1st method :- add an expense
 
     def add_expense(self, title, amount, category, date, description):
