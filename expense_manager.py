@@ -49,7 +49,7 @@ class ExpenseManager:
             raise ValueError("Amount must be greater than zero.")
 
         if title is not None:
-            expense.ttile = title
+            expense.title = title
 
         if amount is not None:
             expense.amount=amount
@@ -63,5 +63,60 @@ class ExpenseManager:
         if description is not None:
             expense.description = description
 
-        return expense
+        return expense   # here there is nothing for user input because this is just function which is business logic , the user interaction will be handled in main.py
     
+
+    def delete_expense(self,expense_id):
+
+        expense = self.get_expense(expense_id)
+
+        if expense_id is None:
+            return False
+
+        self.expenses.remove(expense)
+
+        return True
+
+    def calculate_expenditure(self):
+
+        total = 0
+
+        for expense in self.expenses:
+            total += expense.amount
+
+        return total
+
+    def filter_by_category(self,category):
+
+        filtered_expenses = []
+
+        for expense in self.expenses:
+            if expense.category.lower() == category.lower():
+                filtered_expenses.append(expense)
+
+        return filtered_expenses
+
+    def filter_by_date(self,date):
+
+        filtered_expenses = []
+
+        for expense in self.expenses:
+            if expense.date == date:
+                filtered_expenses.append(expense)
+
+        return filtered_expenses
+
+    def generate_category_summary(self):
+
+        summary = {}
+
+        for expense in self.expenses:
+
+            category = expense.category
+
+            if category not in summary:
+                summary[category] = 0
+
+            summary[category] += expense.amount
+
+        return summary
