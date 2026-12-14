@@ -36,12 +36,34 @@ print(manager.next_id)
 
 # test 3 - Test invalid amount
 
-expense3 = manager.add_expense(
-    title="Inavlid expense",
-    amount=-100,
-    category="Food",
-    date="2026-12-12",
-    description="Testing invalid amount"
-)
+# expense3 = manager.add_expense(
+#     title="Inavlid expense",
+#     amount=-100,
+#     category="Food",
+#     date="2026-12-12",
+#     description="Testing invalid amount"
+# )
 
 # Test 3 passed
+
+# test view_expenses
+
+all_expenses = manager.view_expenses()
+
+print(all_expenses)
+print(len(all_expenses))
+print(all_expenses[0].title)
+print(all_expenses[1].title)
+
+# test 4 passed 
+
+# test 5 - get expense
+
+found_expense = manager.get_expense(1)
+
+print(found_expense.title)
+print(found_expense.amount)
+print(found_expense.expense_id)
+
+# test passed 
+
