@@ -1,0 +1,47 @@
+from expense_manager import ExpenseManager
+
+manager = ExpenseManager()
+
+expense = manager.add_expense(
+
+    title="Lunch",
+    amount=250,
+    category="Food",
+    date="2026-12-14",
+    description = "Lunch at restaurant"
+)
+
+print(expense.title)
+print(expense.amount)
+print(expense.expense_id)
+
+print(manager.expenses)
+
+# test 1 - adding passed!
+
+# 2. verifying ID increments
+
+expense2 = manager.add_expense(
+    title="Bus Ticket",
+    amount=50,
+    category="Travel",
+    date="2026-12-14",
+    description="Travel to college"
+)
+
+print(expense2.expense_id)
+print(manager.next_id)
+
+# test 2 - passed 
+
+# test 3 - Test invalid amount
+
+expense3 = manager.add_expense(
+    title="Inavlid expense",
+    amount=-100,
+    category="Food",
+    date="2026-12-12",
+    description="Testing invalid amount"
+)
+
+# Test 3 passed
