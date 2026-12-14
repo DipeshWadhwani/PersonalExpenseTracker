@@ -67,3 +67,23 @@ print(found_expense.expense_id)
 
 # test passed 
 
+# Test 6 — Search for a non-existing expense
+
+not_found = manager.get_expense(5)
+print(not_found)
+
+# test passed 
+
+# test 7- update expense
+
+updated_expense = manager.update_expense(
+    expense_id=1,
+    amount=350
+)
+
+print(updated_expense.title)
+print(updated_expense.amount)
+print(updated_expense.category)
+print(updated_expense.expense_id)
+
+# test passed 
