@@ -260,3 +260,21 @@ manager.delete_expense(2)
 
 for expense in manager.view_expenses():
     print(expense.expense_id, expense.title)
+
+# passed 
+
+# test 23 - verify partial updates 
+
+manager = ExpenseManager()
+
+manager.add_expense(
+    "Lunch", 350, "Food", "2026-12-18", "Lunch"
+)
+
+updated = manager.update_expense(1, amount=500)
+
+print(updated.title)
+print(updated.amount)
+print(updated.category)
+print(updated.date)
+print(updated.description)
