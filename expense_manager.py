@@ -70,7 +70,7 @@ class ExpenseManager:                    # this is the blueprint it defines what
 
         expense = self.get_expense(expense_id)
 
-        if expense_id is None:
+        if expense is None:
             return False
 
         self.expenses.remove(expense)
