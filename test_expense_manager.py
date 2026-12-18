@@ -278,3 +278,64 @@ print(updated.amount)
 print(updated.category)
 print(updated.date)
 print(updated.description)
+
+# passed 
+
+# test 24 - update multiple fields simultaneously 
+
+manager = ExpenseManager()
+
+manager.add_expense(
+    "Lunch", 350, "Food", "2026-12-18", "Lunch"
+)
+
+updated = manager.update_expense(
+    1,
+    title="Dinner",
+    amount=600,
+    category="Food & Dining"
+)
+
+print(updated.title)
+print(updated.amount)
+print(updated.category)
+
+# passed 
+
+# Test 25 — Invalid amount during add_expense()
+
+# manager = ExpenseManager()
+
+# manager.add_expense(
+#     "Coffee",
+#     0,
+#     "Food",
+#     "2026-12-18",
+#     "Coffee"
+# )
+
+# Test 26 — Calculate expenditure after deleting an expense
+
+manager = ExpenseManager()
+
+manager.add_expense("Lunch", 350, "Food", "2026-12-18", "Lunch")
+manager.add_expense("Coffee", 120, "Food", "2026-12-18", "Coffee")
+manager.add_expense("Dinner", 250, "Food", "2026-12-18", "Dinner")
+
+print(manager.calculate_expenditure())
+
+manager.delete_expense(2)
+
+print(manager.calculate_expenditure())
+
+# Test 27 — Verify the manager handles an empty expense list
+
+manager = ExpenseManager()
+
+manager.add_expense("Coffee", 120, "Food", "2026-12-18", "Coffee")
+
+manager.delete_expense(1)
+
+print(manager.view_expenses())
+print(manager.calculate_expenditure())
+print(manager.generate_category_summary())
